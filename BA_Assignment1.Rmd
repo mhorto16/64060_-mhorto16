@@ -1,0 +1,110 @@
+---
+title: "Assignment_1"
+author: "Marvelle H"
+date: "2025-09-08"
+output: html_document
+---
+
+## Introduction:
+
+This assignment is about descriptive statistics to understand the quantity and categorical variables and employ transformation of variable. I also have plotted histogram and scatter plot for the variables for data visualization.
+
+```{r}
+getwd()
+setwd('/Users/marvellehorton/documents/FML_Practice/')
+library(readr)
+library(ggplot2)
+cars_data <- read_csv("USA_cars_datasets.csv")
+```
+
+## Dataset Description:
+
+| **Feature** | Type | Description |
+|-------------------|-------------------|----------------------------------|
+| Price | Integer | The sale price of the vehicle in the ad |
+| Years | Integer | The vehicle registration year |
+| Brand | String | The brand of car |
+| Model | String | model of the vehicle |
+| Color | String | Color of the vehicle |
+| State/City | String | The location in which the car is being available for purchase |
+| Mileage | Float | miles traveled by vehicle |
+| Vin | String | The vehicle identification number is a collection of 17 characters (digits and capital letters) |
+| Title Status | String | This feature included binary classification, which are clean title vehicles and salvage insurance |
+| Lot | Integer | A lot number is an identification number assigned to a particular quantity or lot of material from a single manufacturer.For cars, a lot number is combined with a serial number to form the Vehicle Identification Number. |
+| Condition | String | Time |
+
+```{r}
+head(cars_data)
+spec(cars_data)
+tail(cars_data)
+summary(cars_data)
+dim(cars_data)
+```
+
+### Interpretation:
+
+In the above chunk, Used functions like head(), spec(), tail(), dim(), and summary()
+
+```{r}
+#To find the mean of the car price across the available used cars
+mean(cars_data$price)
+
+#To find the median of the miles used cars have travelled.
+median(cars_data$mileage)
+```
+
+### Interpretation:
+
+Although the highest price of a used vehicle, the median price reflects the price throughout the mileage of the used cars.
+
+```{r}
+fetch_modes <-function(cars_data){
+  uniq_cars <- unique(cars_data)
+  freq_values <-tabulate(match(cars_data,uniq_cars))
+  modes_car <- uniq_cars[freq_values == max(freq_values)]
+  return(modes_car)
+}
+
+mode_color <- fetch_modes(cars_data$color)
+mode_color
+mode_year <- fetch_modes(cars_data$year)
+mode_year
+mode_status <- fetch_modes(cars_data$title_status)
+mode_status
+```
+
+```{r}
+head(cars_data)
+#transformation of numerical variable
+cars_data$mileage <- log(cars_data$mileage)
+head(cars_data)
+```
+
+### Interpretation:
+
+```{r}
+#plot histogram of mileage
+ggplot(cars_data, aes(x = price)) +
+  geom_histogram(binwidth = 5000, fill = "steelblue", color = "black") +
+  labs(title = " Price distribution across the cars", x = "Price", y = "Count") + 
+  theme_minimal()
+```
+
+## Intrepretation
+
+Here is the price discription across the vehicles of the price and frequency, or amount of available vehicles. This shows that 15000 of the vehicles fall within a price range under or around \$25K.
+
+```{r}
+#Scatter Plot
+ggplot(cars_data, aes(x = mileage, y = price)) +
+  geom_point(size = 1.5, color = "darkgreen") + 
+  labs( title = "Scatter plot of price over mileage", x = "Miles Travelled", y = "Car Price") +
+  theme_minimal()
+
+```
+
+## Intrepretation
+
+The price of the vehicles is affected by the mileage driven. The more mileage driven, the overall price changes to lower amounts.
+
+As the miles are traveled, there is a decrease in price. There are a few exceptions such as the lower starting price of a vehicle. Some vehicles may have lower miles traveled while already having a lower starting used price.
